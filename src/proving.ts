@@ -1,3 +1,5 @@
+import type { Curve } from './curve';
+
 export interface ZKProof {
   proof: ProofData;
   pub_signals: string[];
@@ -36,6 +38,9 @@ export interface ProvingMethod {
   readonly circuitId: string;
 
   get supportedCircuits(): string[];
+
+  // The scalar field the method hashes and verifies in. BN254 when absent.
+  readonly curve?: Curve;
 }
 
 // RegisterProvingMethod registers the "alg" name and a factory function for proving method.

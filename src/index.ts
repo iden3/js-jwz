@@ -1,8 +1,8 @@
-import { provingMethodGroth16AuthV2Instance } from './authV2Groth16';
 import {
+  provingMethodGroth16AuthV2Instance,
   provingMethodGroth16AuthV3_8_32Instance,
   provingMethodGroth16AuthV3Instance
-} from './authV3Groth16';
+} from './authGroth16';
 import { type Groth16VerificationKey, verifyGroth16Proof } from './common';
 import { hash } from './hash';
 import { Header, Token } from './jwz';
