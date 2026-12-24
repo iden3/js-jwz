@@ -34,7 +34,8 @@ export const BLS12381 = new Curve(
 /** Groth16 proving method for the authV4 circuit, the BLS12-381 auth circuit. */
 export const provingMethodGroth16AuthV4Instance = new ProvingMethodGroth16Auth(
   AuthV4Groth16Alg,
-  BLS12381
+  BLS12381,
+  { circuitSubVersions: ['authV4-8-32'] }
 );
 
 export { AuthV4Circuit } from '../common';

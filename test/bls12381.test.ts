@@ -91,7 +91,7 @@ describe('authV4 proving method', () => {
   it('is the groth16 authV4 method on BLS12-381', () => {
     expect(method.alg).toBe('groth16');
     expect(method.circuitId).toBe('authV4');
-    expect(method.supportedCircuits).toEqual(['authV4']);
+    expect(method.supportedCircuits).toEqual(['authV4', 'authV4-8-32']);
     expect(method.curve.name).toBe('bls12381');
   });
 
