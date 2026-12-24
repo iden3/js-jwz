@@ -4,6 +4,7 @@ import {
   provingMethodGroth16AuthV3Instance
 } from './authGroth16';
 import { type Groth16VerificationKey, verifyGroth16Proof } from './common';
+import { BN254, type Curve } from './curve';
 import { hash } from './hash';
 import { Header, Token } from './jwz';
 import {
@@ -42,6 +43,8 @@ const proving = {
 };
 
 export {
+  BN254,
+  type Curve,
   type DynamicProofInputsPreparerHandlerFunc,
   type Groth16VerificationKey,
   Header,
