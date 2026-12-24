@@ -9,14 +9,24 @@
 // is the registry Token.parse consults:
 //
 //   import { proving } from '@iden3/js-jwz';
-//   import { AuthV4Groth16Alg, provingMethodGroth16AuthV4Instance } from '@iden3/js-jwz/bls12381';
+//   import {
+//     AuthV4Groth16Alg,
+//     AuthV4_8_32Groth16Alg,
+//     provingMethodGroth16AuthV4Instance,
+//     provingMethodGroth16AuthV4_8_32Instance
+//   } from '@iden3/js-jwz/bls12381';
 //
 //   proving.registerProvingMethod(AuthV4Groth16Alg, () => provingMethodGroth16AuthV4Instance);
+//   proving.registerProvingMethod(AuthV4_8_32Groth16Alg, () => provingMethodGroth16AuthV4_8_32Instance);
 //
 // hash() and verifyGroth16Proof() need no registration. Pass them BLS12381 directly.
 import { poseidon, Q } from '@iden3/js-crypto/bls12381';
 import { bls12_381 } from '@noble/curves/bls12-381.js';
-import { AuthV4Groth16Alg, ProvingMethodGroth16Auth } from '../authGroth16';
+import {
+  AuthV4Groth16Alg,
+  AuthV4_8_32Groth16Alg,
+  ProvingMethodGroth16Auth
+} from '../authGroth16';
 import { Curve } from '../curve';
 
 /**
@@ -38,5 +48,11 @@ export const provingMethodGroth16AuthV4Instance = new ProvingMethodGroth16Auth(
   { circuitSubVersions: ['authV4-8-32'] }
 );
 
-export { AuthV4Circuit } from '../common';
-export { AuthV4Groth16Alg, ProvingMethodGroth16Auth };
+/** Groth16 proving method for the authV4-8-32 circuit, registered under its own header circuitId. */
+export const provingMethodGroth16AuthV4_8_32Instance = new ProvingMethodGroth16Auth(
+  AuthV4_8_32Groth16Alg,
+  BLS12381
+);
+
+export { AuthV4Circuit, AuthV4_8_32Circuit } from '../common';
+export { AuthV4Groth16Alg, AuthV4_8_32Groth16Alg, ProvingMethodGroth16Auth };

@@ -6,6 +6,7 @@ import {
   AuthV3_8_32Circuit,
   AuthV3Circuit,
   AuthV4Circuit,
+  AuthV4_8_32Circuit,
   Groth16,
   prove,
   verify
@@ -26,6 +27,7 @@ export const AuthV2Groth16Alg = new ProvingMethodAlg(Groth16, AuthV2Circuit);
 export const AuthV3Groth16Alg = new ProvingMethodAlg(Groth16, AuthV3Circuit);
 export const AuthV4Groth16Alg = new ProvingMethodAlg(Groth16, AuthV4Circuit);
 export const AuthV3_8_32Groth16Alg = new ProvingMethodAlg(Groth16, AuthV3_8_32Circuit);
+export const AuthV4_8_32Groth16Alg = new ProvingMethodAlg(Groth16, AuthV4_8_32Circuit);
 
 // ProvingMethodGroth16Auth is the Groth16 proving method for an auth circuit. Each circuit
 // version is one configuration of it, not a class of its own.

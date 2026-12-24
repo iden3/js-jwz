@@ -2,7 +2,13 @@ import { readFileSync } from 'node:fs';
 import { fromBigEndian, toBigEndian } from '@iden3/js-iden3-core';
 import { Hash } from '@iden3/js-merkletree';
 import { describe, expect, it } from 'vitest';
-import { AuthV4Groth16Alg, BLS12381, provingMethodGroth16AuthV4Instance } from '../src/bls12381';
+import {
+  AuthV4Groth16Alg,
+  AuthV4_8_32Groth16Alg,
+  BLS12381,
+  provingMethodGroth16AuthV4_8_32Instance,
+  provingMethodGroth16AuthV4Instance
+} from '../src/bls12381';
 import { BN254 } from '../src/curve';
 import { hash } from '../src/hash';
 import { verifyGroth16Proof } from '../src/index';
@@ -186,5 +192,17 @@ describe('authV4 end to end over BLS12-381', () => {
     expect(() =>
       verifyGroth16Proof({ proof, pub_signals: pubSignals }, vk as never, BN254)
     ).toThrow(/bls12381/);
+  });
+});
+
+describe('authV4-8-32 proving method', () => {
+  it('is its own groth16 method on BLS12-381 and resolves once registered', async () => {
+    const method = provingMethodGroth16AuthV4_8_32Instance;
+    expect(method.circuitId).toBe('authV4-8-32');
+    expect(method.supportedCircuits).toEqual(['authV4-8-32']);
+    expect(method.curve.name).toBe('bls12381');
+    await registerProvingMethod(AuthV4_8_32Groth16Alg, () => method);
+    const found = await getProvingMethod(new ProvingMethodAlg('groth16', 'authV4-8-32'));
+    expect(found).toBe(method);
   });
 });

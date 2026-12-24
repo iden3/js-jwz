@@ -10,6 +10,7 @@ export const AuthV2Circuit = 'authV2';
 export const AuthV3Circuit = 'authV3';
 export const AuthV4Circuit = 'authV4';
 export const AuthV3_8_32Circuit = 'authV3-8-32';
+export const AuthV4_8_32Circuit = 'authV4-8-32';
 const textDecoder = new TextDecoder();
 const ZERO_BIGINT = BigInt(0);
 
