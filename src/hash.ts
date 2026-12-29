@@ -1,5 +1,5 @@
-import { sha256 } from '@iden3/js-crypto';
 import { fromBigEndian } from '@iden3/js-iden3-core';
+import { sha256 } from '@noble/hashes/sha2.js';
 import { BN254, type Curve } from './curve';
 
 // Q is the order of the integer field (Zq) that fits inside the SNARK, for BN254.

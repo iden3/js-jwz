@@ -69,7 +69,8 @@
   },
   "peerDependencies": {
     "@noble/curves": "2.2.0",
-    "@iden3/js-crypto": "1.4.0",
+    "@noble/hashes": "2.2.0",
+    "@iden3/js-crypto": "2.0.0",
     "@iden3/js-iden3-core": "1.9.0",
     "@iden3/js-merkletree": "1.6.0",
     "ffjavascript": "0.4.0",
