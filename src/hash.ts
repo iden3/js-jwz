@@ -1,27 +1,23 @@
-import { poseidon, sha256 } from '@iden3/js-crypto';
 import { fromBigEndian } from '@iden3/js-iden3-core';
-// Q is the order of the integer field (Zq) that fits inside the SNARK.
-export const qString =
-  '21888242871839275222246405745257275088548364400416034343698204186575808495617';
+import { sha256 } from '@noble/hashes/sha2.js';
+import { BN254, type Curve } from './curve';
 
-export function hash(message: Uint8Array): bigint {
+// Q is the order of the integer field (Zq) that fits inside the SNARK, for BN254.
+export const qString = BN254.modulus.toString();
+
+export function hash(message: Uint8Array, curve: Curve = BN254): bigint {
   // 1. sha256 hash
   const hashBytes = sha256(message);
 
   // 2. swap hash before hashing
   const bi = fromBigEndian(hashBytes.reverse());
 
-  let m = BigInt(0);
-  if (checkBigIntInField(bi)) {
-    m = bi;
-  } else {
-    m = bi % BigInt(qString);
-  }
+  const m = checkBigIntInField(bi, curve) ? bi : bi % curve.modulus;
 
-  return poseidon.hash([m]);
+  return curve.hash([m]);
 }
 
-// checkBigIntInField checks if given *big.Int fits in a Field Q element
-export function checkBigIntInField(a: bigint): boolean {
-  return a < BigInt(qString);
+// checkBigIntInField checks if given bigint fits in a Field Q element of the curve
+export function checkBigIntInField(a: bigint, curve: Curve = BN254): boolean {
+  return a < curve.modulus;
 }

@@ -21,4 +21,16 @@ describe('Verify groth16 proof', () => {
     const result = verifyGroth16Proof(zkP, JSON.parse(VERIFICATION_KEY));
     expect(result).toBe(false);
   });
+
+  it('rejects a verification key for another curve', () => {
+    const zkP = { proof: JSON.parse(proofJSON), pub_signals: JSON.parse(publicJSON) };
+    const vk = { ...JSON.parse(VERIFICATION_KEY), curve: 'bls12381' };
+    expect(() => verifyGroth16Proof(zkP, vk)).toThrow(/bls12381.*bn128/);
+  });
+
+  it('skips the curve check when the key does not name a curve', () => {
+    const zkP = { proof: JSON.parse(proofJSON), pub_signals: JSON.parse(publicJSON) };
+    const { curve: _curve, ...vk } = JSON.parse(VERIFICATION_KEY);
+    expect(verifyGroth16Proof(zkP, vk)).toBe(true);
+  });
 });

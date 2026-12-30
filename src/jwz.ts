@@ -1,5 +1,6 @@
 import { toBigEndian } from '@iden3/js-iden3-core';
 import { base64url as base64 } from 'rfc4648';
+import { BN254 } from './curve';
 import { hash } from './hash';
 import {
   type DynamicProofInputsPreparerHandlerFunc,
@@ -255,7 +256,7 @@ export class Token {
     // JWZ ZkProof input value is ASCII(BASE64URL(UTF8(JWS Protected Header)) || '.' || BASE64URL(JWS Payload)).
     const messageToProof = encoder.encode(`${protectedHeaders}.${payload}`);
 
-    const hashInt: bigint = hash(messageToProof);
+    const hashInt: bigint = hash(messageToProof, this.method.curve ?? BN254);
 
     return toBigEndian(hashInt, 32);
   }
